@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "tailwindcss -v || exit 0",
+    "postinstall": "prisma generate && tailwindcss -v || exit 0",
     "db:generate": "prisma generate",
     "db:seed": "prisma db seed"
   },
