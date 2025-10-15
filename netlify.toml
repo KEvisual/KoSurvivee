@@ -1,0 +1,14 @@
+[build]
+  publish = ".next"
+  command = "npm run db:generate && npm run build"
+
+[build.environment]
+  NPM_FLAGS = "--production=false"
+  SECRETS_SCAN_OMIT_PATHS = ".next/**/*,.netlify/**/*,node_modules/**/*"
+
+# Include Prisma binaries in functions
+[functions]
+  included_files = ["node_modules/.prisma/client/**/*", "node_modules/@prisma/client/**/*"]
+
+# Settings for Next.js on Netlify
+# This configuration is handled by Next.js plugin
